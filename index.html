@@ -1,0 +1,705 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>DE PRO TECH - Digital Banking</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Inter',sans-serif;-webkit-tap-highlight-color:transparent}
+:root{--navy:#0B1B3A;--navy2:#132A56;--blue:#2563EB;--blue2:#1D4ED8;--teal:#0EA5A4;--bg:#DCE3F0;--card:#FFFFFF;--text:#0F172A;--muted:#64748B;--line:#E2E8F0;--green:#16A34A;--red:#DC2626;--orange:#EA580C;--radius:20px}
+body{background:linear-gradient(180deg,#CBD5E1 0%,#DCE3F0 30%,#E6EAF3 100%);color:var(--text);min-height:100vh;padding-bottom:110px}
+button{cursor:pointer;border:none;background:none;font-family:inherit}
+input,select,textarea{font-family:inherit;outline:none}
+.app{max-width:430px;margin:0 auto;padding:0 16px;position:relative}
+/* ICONS */
+.ic{width:22px;height:22px;flex-shrink:0}
+.ic-sm{width:18px;height:18px}
+.ic-lg{width:26px;height:26px}
+.icon-box{width:44px;height:44px;border-radius:14px;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.icon-box.blue{background:#DBEAFE;color:#1D4ED8}.icon-box.green{background:#DCFCE7;color:#15803D}
+.icon-box.orange{background:#FFEDD5;color:#EA580C}.icon-box.purple{background:#EDE9FE;color:#7C3AED}
+.icon-box.teal{background:#CCFBF1;color:#0F766E}.icon-box.pink{background:#FCE7F3;color:#BE185D}
+.icon-box.navy{background:#1E3A8A;color:#fff}.icon-box.grey{background:#F1F5F9;color:#475569}
+.icon-box.red{background:#FEE2E2;color:#DC2626}
+
+/* LOGIN */
+#loginScreen{position:fixed;inset:0;background:linear-gradient(180deg,#0B1B3A 0%,#132A56 45%,#1E3A8A 100%);z-index:2000;display:flex;flex-direction:column;align-items:center;padding:48px 24px 24px;color:#fff}
+.login-logo{width:68px;height:68px;background:#fff;border-radius:20px;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:22px;color:#0B1B3A;letter-spacing:-1px}
+.login-logo span{color:#2563EB}
+#loginScreen h1{font-size:28px;margin-top:18px;letter-spacing:-.5px}
+#loginScreen p{color:#CBD5E1;font-size:14px;margin-top:6px;text-align:center}
+.pin-dots{display:flex;gap:14px;margin:34px 0 22px}
+.pin-dot{width:18px;height:18px;border-radius:50%;border:2px solid #94A3B8;background:transparent;transition:.2s}
+.pin-dot.filled{background:#fff;border-color:#fff}
+.keypad{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;width:100%;max-width:320px}
+.key{height:62px;border-radius:16px;background:rgba(255,255,255,.10);border:1px solid rgba(255,255,255,.15);color:#fff;font-size:22px;font-weight:700}
+.key:active{background:rgba(255,255,255,.22)}
+.key.del{font-size:16px}
+.login-footer{margin-top:auto;text-align:center;font-size:12px;color:#94A3B8}
+.login-footer b{color:#fff}
+#loginError{color:#FCA5A5;font-size:13px;min-height:18px;font-weight:600;text-align:center}
+.biometric{display:flex;align-items:center;gap:8px;background:#fff;color:#0B1B3A;padding:12px 18px;border-radius:100px;font-weight:700;font-size:13px;margin-top:16px}
+  
+/* HEADER */
+.topbar{display:flex;justify-content:space-between;align-items:center;padding:18px 0 10px}
+.user-info{display:flex;align-items:center;gap:11px}
+.avatar{width:44px;height:44px;border-radius:50%;background:var(--navy);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:16px;border:2px solid #fff;box-shadow:0 4px 12px rgba(0,0,0,.12)}
+.top-actions{display:flex;gap:10px}
+.top-btn{width:40px;height:40px;border-radius:50%;background:#fff;display:flex;align-items:center;justify-content:center;box-shadow:0 2px 8px rgba(0,0,0,.06);position:relative}
+.dot-notif{position:absolute;top:8px;right:9px;width:8px;height:8px;background:#EF4444;border-radius:50%;border:2px solid #fff}
+.greet small{color:var(--muted);font-size:12px}
+.greet b{font-size:15px;display:block;line-height:1.2}
+
+/* BALANCE CARD */
+.balance-card{background:linear-gradient(135deg,#0B1B3A 0%,#1E3A8A 55%,#2563EB 100%);border-radius:24px;padding:22px;color:#fff;position:relative;overflow:hidden;box-shadow:0 18px 30px rgba(11,27,58,.25)}
+.balance-card:after{content:"";position:absolute;right:-40px;top:-40px;width:140px;height:140px;border:1px solid rgba(255,255,255,.15);border-radius:50%}
+.balance-card:before{content:"";position:absolute;right:-20px;top:-20px;width:100px;height:100px;border:1px solid rgba(255,255,255,.12);border-radius:50%}
+.balance-top{display:flex;justify-content:space-between;align-items:center;position:relative;z-index:2}
+.balance-top span{font-size:13px;color:#CBD5E1}
+.eye-btn{background:rgba(255,255,255,.15);width:36px;height:36px;border-radius:50%;display:flex;align-items:center;justify-content:center;color:#fff}
+.balance-amount{font-size:34px;font-weight:800;letter-spacing:-1px;margin:8px 0 4px;position:relative;z-index:2}
+.acct{font-size:12px;color:#CBD5E1;position:relative;z-index:2}
+.balance-actions{display:flex;gap:10px;margin-top:18px;position:relative;z-index:2}
+.b-action{flex:1;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.15);color:#fff;padding:11px;border-radius:12px;font-weight:600;font-size:13px;display:flex;align-items:center;justify-content:center;gap:7px}
+.b-action.primary{background:#fff;color:#0B1B3A}
+
+/* QUICK ACTIONS */
+.section{margin-top:22px}
+.section-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}
+.section-head h3{font-size:16px;font-weight:700}
+.section-head a{font-size:13px;color:var(--blue);font-weight:600}
+.quick{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.quick-item{background:#fff;border-radius:16px;padding:14px 6px;text-align:center;box-shadow:0 2px 8px rgba(0,0,0,.04);border:1px solid #EDF0F5}
+.quick-item .icon-box{margin:0 auto 8px;width:40px;height:40px}
+.quick-item span{font-size:11.5px;font-weight:600;display:block;line-height:1.2}
+.quick-item small{font-size:10px;color:var(--muted)}
+  
+/* CARDS */
+.white-card{background:#fff;border-radius:var(--radius);padding:18px;border:1px solid #EDF0F5;box-shadow:0 4px 14px rgba(0,0,0,.04)}
+.txn-item{display:flex;align-items:center;gap:12px;padding:13px 0;border-bottom:1px solid #F1F5F9}
+.txn-item:last-child{border:none}
+.txn-info{flex:1;min-width:0}
+.txn-info b{font-size:14px;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.txn-info small{color:var(--muted);font-size:12px}
+.txn-amt{text-align:right}
+.txn-amt b{font-size:14px}
+.txn-amt b.plus{color:var(--green)} .txn-amt b.minus{color:var(--text)}
+.txn-amt small{display:block;font-size:11px;color:var(--muted)}
+.savings-item{display:flex;gap:12px;align-items:center;padding:12px 0;border-bottom:1px solid #F1F5F9}
+.savings-item:last-child{border:none}
+.progress{height:7px;background:#E2E8F0;border-radius:100px;overflow:hidden;margin-top:8px}
+.progress i{display:block;height:100%;background:var(--blue);border-radius:100px}
+.progress.green i{background:var(--green)} .progress.orange i{background:var(--orange)}
+.promo{background:linear-gradient(135deg,#0EA5A4,#2563EB);border-radius:20px;padding:18px;color:#fff;display:flex;gap:14px;align-items:center}
+.promo b{font-size:15px;display:block}
+.promo p{font-size:12px;opacity:.9;margin-top:3px}
+
+/* FORM */
+.field{margin-bottom:14px}
+.field label{font-size:13px;font-weight:600;display:block;margin-bottom:7px}
+.field input,.field select{width:100%;padding:14px 14px;border:1px solid var(--line);border-radius:12px;background:#F8FAFC;font-size:15px;color:var(--text)}
+.field input:focus{border-color:var(--blue);background:#fff}
+.amount-input{display:flex;align-items:center;background:#F8FAFC;border:1px solid var(--line);border-radius:12px;padding:0 14px}
+.amount-input span{font-weight:800;font-size:20px}
+.amount-input input{border:none;background:transparent;font-size:22px;font-weight:800;padding:14px 8px}
+.chip-row{display:flex;gap:8px;flex-wrap:wrap}
+.chip{padding:9px 14px;background:#F1F5F9;border-radius:100px;font-weight:600;font-size:13px;border:1px solid var(--line)}
+.chip.active{background:var(--navy);color:#fff;border-color:var(--navy)}
+.btn-full{width:100%;padding:15px;border-radius:12px;background:var(--navy);color:#fff;font-weight:700;font-size:15px;margin-top:6px}
+.btn-full:disabled{opacity:.5}
+.btn-blue{width:100%;padding:15px;border-radius:12px;background:var(--blue);color:#fff;font-weight:700;font-size:15px}
+.btn-outline{width:100%;padding:14px;border-radius:12px;background:#fff;border:1px solid var(--line);font-weight:700;font-size:14px}
+.btn-row{display:flex;gap:10px}
+.btn-row button{flex:1}
+  
+/* BOTTOM SHEET - NOT FULLSCREEN */
+.overlay{position:fixed;inset:0;background:rgba(15,23,42,.55);backdrop-filter:blur(2px);z-index:1000;display:none;align-items:flex-end;justify-content:center}
+.overlay.show{display:flex}
+.sheet{width:100%;max-width:430px;background:#fff;border-radius:26px 26px 0 0;padding:10px 20px 28px;max-height:88vh;overflow-y:auto;animation:slideUp .28s ease}
+@keyframes slideUp{from{transform:translateY(40px);opacity:.8}to{transform:translateY(0);opacity:1}}
+.sheet-handle{width:44px;height:5px;background:#CBD5E1;border-radius:100px;margin:0 auto 16px}
+.sheet-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:16px}
+.sheet-top h3{font-size:18px}
+.close-btn{width:34px;height:34px;background:#F1F5F9;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:16px}
+.confirm-box{background:#F8FAFC;border:1px solid var(--line);border-radius:16px;padding:16px;margin:14px 0}
+.confirm-row{display:flex;justify-content:space-between;padding:7px 0;font-size:14px}
+.confirm-row span{color:var(--muted)} .confirm-row b{text-align:right}
+.success-icon{width:68px;height:68px;background:#DCFCE7;border-radius:50%;display:flex;align-items:center;justify-content:center;margin:8px auto 14px}
+.receipt{background:#F8FAFC;border:1px dashed #CBD5E1;border-radius:16px;padding:16px}
+
+/* SETTINGS */
+.setting-row{display:flex;align-items:center;gap:12px;padding:14px 0;border-bottom:1px solid #F1F5F9}
+.setting-row:last-child{border:none}
+.setting-row .s-info{flex:1}
+.setting-row b{font-size:14px;display:block} .setting-row small{color:var(--muted);font-size:12px}
+.toggle{width:48px;height:28px;background:#CBD5E1;border-radius:100px;position:relative;transition:.2s;flex-shrink:0}
+.toggle:after{content:"";position:absolute;top:3px;left:3px;width:22px;height:22px;background:#fff;border-radius:50%;transition:.2s;box-shadow:0 1px 4px rgba(0,0,0,.2)}
+.toggle.on{background:var(--green)} .toggle.on:after{left:23px}
+.menu-list{margin-top:14px}
+.menu-item{display:flex;align-items:center;gap:12px;background:#fff;padding:15px;border-radius:14px;margin-bottom:8px;border:1px solid #EDF0F5}
+.menu-item .m-info{flex:1} .menu-item b{font-size:14px} .menu-item small{color:var(--muted);font-size:12px}
+.profile-header{background:var(--navy);border-radius:20px;padding:20px;color:#fff;display:flex;gap:14px;align-items:center}
+.profile-header .avatar{width:56px;height:56px;font-size:20px}
+
+/* BOTTOM NAV */
+.bottom-nav{position:fixed;bottom:0;left:0;right:0;z-index:900;background:#fff;border-top:1px solid var(--line);padding:8px 12px calc(10px + env(safe-area-inset-bottom))}
+.nav-inner{max-width:430px;margin:0 auto;display:flex;justify-content:space-between;align-items:center;position:relative}
+.nav-item{flex:1;display:flex;flex-direction:column;align-items:center;gap:3px;padding:6px 0;color:#94A3B8;font-size:11px;font-weight:600}
+.nav-item.active{color:var(--navy)}
+.nav-item.active .nav-ic-bg{background:#DBEAFE;color:#1D4ED8}
+.nav-ic-bg{width:44px;height:26px;border-radius:100px;display:flex;align-items:center;justify-content:center}
+.plus-btn{width:56px;height:56px;background:var(--navy);border-radius:50%;display:flex;align-items:center;justify-content:center;color:#fff;box-shadow:0 10px 20px rgba(11,27,58,.35);margin-top:-28px;border:3px solid #DCE3F0}
+.hidden{display:none!important}
+.badge-count{background:#EF4444;color:#fff;font-size:10px;font-weight:700;padding:2px 7px;border-radius:100px}
+.notif-item{display:flex;gap:12px;padding:14px 0;border-bottom:1px solid #F1F5F9}
+.notif-item:last-child{border:none}
+.toast{position:fixed;top:16px;left:50%;transform:translateX(-50%);background:#0F172A;color:#fff;padding:12px 18px;border-radius:100px;font-size:13px;font-weight:600;z-index:3000;display:none;box-shadow:0 10px 30px rgba(0,0,0,.25);max-width:90%;text-align:center}
+.legal-text{font-size:13.5px;line-height:1.7;color:#475569} .legal-text h4{color:#0F172A;margin:16px 0 6px}
+@media(max-width:360px){.quick{grid-template-columns:repeat(4,1fr)}.balance-amount{font-size:29px}}
+</style>
+</head>
+<body>
+      <!-- LOGIN -->
+<div id="loginScreen">
+<div class="login-logo">DE <span>PRO</span></div>
+<h1>Welcome back</h1>
+<p>Enter your 4-digit PIN to continue to<br><b>DE PRO TECH</b> • Secure Banking</p>
+<div class="pin-dots" id="pinDots"><div class="pin-dot"></div><div class="pin-dot"></div><div class="pin-dot"></div><div class="pin-dot"></div></div>
+<p id="loginError"></p>
+<div class="keypad">
+<button class="key" onclick="enterPin('1')">1</button><button class="key" onclick="enterPin('2')">2</button><button class="key" onclick="enterPin('3')">3</button>
+<button class="key" onclick="enterPin('4')">4</button><button class="key" onclick="enterPin('5')">5</button><button class="key" onclick="enterPin('6')">6</button>
+<button class="key" onclick="enterPin('7')">7</button><button class="key" onclick="enterPin('8')">8</button><button class="key" onclick="enterPin('9')">9</button>
+<button class="key del" onclick="clearPin()">Clear</button><button class="key" onclick="enterPin('0')">0</button><button class="key del" onclick="deletePin()">⌫</button>
+</div>
+<button class="biometric" onclick="showToast('Face ID is available on supported devices')"><svg class="ic-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="4"/><circle cx="12" cy="12" r="3"/></svg> Use Face ID</button>
+<div class="login-footer">Demo PIN: <b>1234</b> &nbsp;•&nbsp; <span onclick="openSheet('forgotSheet')" style="color:#fff;text-decoration:underline;cursor:pointer">Forgot PIN?</span><br><br>Protected by DE PRO TECH Security • v2.0.0</div>
+</div>
+
+<div class="app" id="mainApp">
+<!-- TOPBAR -->
+<div class="topbar">
+<div class="user-info"><div class="avatar" id="avatarLetter">D</div><div class="greet"><small id="greetingText">Good Evening 👋</small><b id="userNameDisplay">De Progress</b><small id="userEmailDisplay" style="font-size:11px">@deprotech.ng</small></div></div>
+<div class="top-actions">
+<button class="top-btn" onclick="openSheet('notificationsSheet')"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M18 8a6 6 0 1 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.7 21a2 2 0 0 1-3.4 0"/></svg><span class="dot-notif" id="notifDot"></span></button>
+<button class="top-btn" onclick="showScreen('settingsScreen')"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33h.01a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51h.01a1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82v.01a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></button>
+</div>
+</div>
+
+<!-- HOME -->
+<div id="homeScreen">
+<div class="balance-card">
+<div class="balance-top"><span>Total Balance</span><button class="eye-btn" onclick="toggleBalance()"><svg id="eyeIcon" class="ic-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg></button></div>
+<div class="balance-amount" id="balanceText">₦245,850.00</div>
+<div class="acct">DE PRO TECH • <span id="acctNum">8032 451 9021</span> &nbsp;•&nbsp; Savings Account</div>
+<div class="balance-actions">
+<button class="b-action primary" onclick="openSheet('addMoneySheet')"><svg class="ic-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 5v14M5 12h14"/></svg> Add Money</button>
+<button class="b-action" onclick="openSheet('sendSheet')">Send Money</button>
+<button class="b-action" onclick="openSheet('historySheet')">History</button>
+</div>
+</div>
+
+<div class="section"><div class="quick">
+<button class="quick-item" onclick="openSheet('sendSheet')"><span class="icon-box blue"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 2L11 13M22 2l-7 20-4-9-9-4 20-7z"/></svg></span><span>Send</span><small>To bank</small></button>
+<button class="quick-item" onclick="openSheet('airtimeSheet')"><span class="icon-box green"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg></span><span>Airtime</span><small>& Data</small></button>
+<button class="quick-item" onclick="openSheet('billsSheet')"><span class="icon-box orange"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M13 2L3 14h7l-1 8 10-12h-7l1-8z"/></svg></span><span>Bills</span><small>DSTV • NEPA</small></button>
+<button class="quick-item" onclick="showScreen('paymentsScreen')"><span class="icon-box purple"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="5" width="20" height="14" rx="3"/><path d="M2 10h20"/></svg></span><span>Payments</span><small>All bills</small></button>
+</div></div>
+
+<div class="section"><div class="promo"><span class="icon-box" style="background:rgba(255,255,255,.2);color:#fff"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2l2.4 5.6 6.1.6-4.6 4 1.3 6-5.2-3.1L6.8 18l1.3-6-4.6-4 6.1-.6L12 2z"/></svg></span><div style="flex:1"><b>Save & Earn 18% Yearly</b><p>Start a savings goal today and earn interest daily.</p></div><button onclick="openSheet('savingsSheet')" style="background:#fff;color:#0B1B3A;padding:9px 14px;border-radius:100px;font-weight:700;font-size:12px">Start</button></div></div>
+
+<div class="section"><div class="section-head"><h3>Savings Goals</h3><a href="#" onclick="openSheet('savingsSheet');return false">View all</a></div>
+<div class="white-card">
+<div class="savings-item"><span class="icon-box teal"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-6 9 6v12a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V9z"/></svg></span><div style="flex:1"><b style="font-size:14px">New House Rent</b><div class="progress"><i id="prog1" style="width:62%"></i></div><small style="color:var(--muted);font-size:12px"><span id="sav1">₦310,000</span> of ₦500,000 • 62%</small></div><b style="font-size:13px;color:var(--blue)">+ Add</b></div>
+<div class="savings-item" style="border:none"><span class="icon-box pink"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg></span><div style="flex:1"><b style="font-size:14px">iPhone 17 Pro</b><div class="progress orange"><i id="prog2" style="width:38%"></i></div><small style="color:var(--muted);font-size:12px"><span id="sav2">₦190,000</span> of ₦500,000 • 38%</small></div><b style="font-size:13px;color:var(--blue)">+ Add</b></div>
+</div></div>
+
+<div class="section"><div class="section-head"><h3>Recent Transactions</h3><a href="#" onclick="openSheet('historySheet');return false">See all</a></div>
+<div class="white-card" id="txnListHome"></div></div>
+<div style="height:20px"></div>
+</div>
+<!-- PAYMENTS -->
+<div id="paymentsScreen" class="hidden">
+<div class="section"><h2 style="font-size:22px">Payments</h2><p style="color:var(--muted);font-size:13px;margin-top:4px">Pay bills, buy airtime, and send money — all in one place.</p></div>
+<div class="section"><div class="white-card">
+<div class="setting-row" onclick="openSheet('sendSheet')"><span class="icon-box blue"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 2L11 13M22 2l-7 20-4-9-9-4 20-7z"/></svg></span><div class="s-info"><b>Send Money</b><small>To any bank in Nigeria • Free</small></div><span>›</span></div>
+<div class="setting-row" onclick="openSheet('airtimeSheet')"><span class="icon-box green"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg></span><div class="s-info"><b>Airtime & Data</b><small>MTN, Glo, Airtel, 9mobile</small></div><span>›</span></div>
+<div class="setting-row" onclick="openSheet('billsSheet')"><span class="icon-box orange"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M13 2L3 14h7l-1 8 10-12h-7l1-8z"/></svg></span><div class="s-info"><b>Electricity Bill</b><small>PHED, IKEDC, AEDC</small></div><span>›</span></div>
+<div class="setting-row" onclick="openSheet('billsSheet')"><span class="icon-box purple"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg></span><div class="s-info"><b>TV Subscription</b><small>DSTV, GOTV, Startimes</small></div><span>›</span></div>
+<div class="setting-row" onclick="openSheet('billsSheet')"><span class="icon-box teal"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V2H6.5A2.5 2.5 0 0 0 4 4.5v15z"/><path d="M4 19.5A2.5 2.5 0 0 0 6.5 22H20v-2"/></svg></span><div class="s-info"><b>Education & Exam</b><small>WAEC, JAMB, School Fees</small></div><span>›</span></div>
+<div class="setting-row" style="border:none" onclick="openSheet('historySheet')"><span class="icon-box grey"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg></span><div class="s-info"><b>Transaction History</b><small>View all transactions & receipts</small></div><span>›</span></div>
+</div></div>
+<div class="section"><div class="white-card"><h3 style="font-size:15px">This Month Spending</h3><p style="font-size:13px;color:var(--muted);margin:6px 0">You spent <b style="color:var(--text)">₦86,400</b> this month</p><div style="display:flex;gap:8px;margin-top:12px"><div style="flex:1;background:#F1F5F9;border-radius:12px;padding:12px;text-align:center"><b style="font-size:14px">₦32,000</b><br><small style="color:var(--muted)">Food</small></div><div style="flex:1;background:#F1F5F9;border-radius:12px;padding:12px;text-align:center"><b style="font-size:14px">₦24,500</b><br><small style="color:var(--muted)">Transport</small></div><div style="flex:1;background:#F1F5F9;border-radius:12px;padding:12px;text-align:center"><b style="font-size:14px">₦15,900</b><br><small style="color:var(--muted)">Bills</small></div></div></div></div>
+</div>
+
+<!-- PROFILE -->
+<div id="profileScreen" class="hidden">
+<div class="section"><div class="profile-header"><div class="avatar" id="avatar2">D</div><div style="flex:1"><b style="font-size:17px" id="profileName">De Progress</b><p style="font-size:12px;opacity:.8" id="profileEmail"@deprotech.ng</p><p style="font-size:11px;opacity:.7;margin-top:4px">Account: 8032 451 9021 • Verified ✓</p></div><button onclick="openSheet('editProfileSheet')" style="background:#fff;color:#0B1B3A;padding:8px 12px;border-radius:100px;font-size:12px;font-weight:700">Edit</button></div></div>
+<div class="section"><div class="menu-list">
+<div class="menu-item" onclick="openSheet('kycSheet')"><span class="icon-box blue"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg></span><div class="m-info"><b>Account & KYC</b><small>Level 2 Verified • Limits ₦5,000,000/day</small></div><span>›</span></div>
+<div class="menu-item" onclick="openSheet('cardsSheet')"><span class="icon-box purple"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="5" width="20" height="14" rx="3"/><path d="M2 10h20"/></svg></span><div class="m-info"><b>My Cards</b><small>DE PRO TECH Virtual Card • • • • 4021</small></div><span>›</span></div>
+<div class="menu-item" onclick="openSheet('historySheet')"><span class="icon-box green"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M9 15l2 2 4-4"/></svg></span><div class="m-info"><b>Statements & Receipts</b><small>Download monthly statement</small></div><span>›</span></div>
+<div class="menu-item" onclick="openSheet('supportSheet')"><span class="icon-box orange"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg></span><div class="m-info"><b>Help & Support</b><small>Chat with us • 24/7</small></div><span>›</span></div>
+<div class="menu-item" onclick="openSheet('aboutSheet')"><span class="icon-box teal"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg></span><div class="m-info"><b>About DE PRO TECH</b><small>Version 2.0.0 • Terms • Privacy</small></div><span>›</span></div>
+</div></div>
+<div class="section"><button class="btn-outline" style="color:#DC2626;border-color:#FECACA" onclick="logout()">Log Out</button></div>
+</div>
+
+<!-- SETTINGS -->
+<div id="settingsScreen" class="hidden">
+<div class="section"><h2 style="font-size:22px">Settings</h2><p style="color:var(--muted);font-size:13px;margin-top:4px">Control your account, security, and notifications.</p></div>
+<div class="section"><div class="white-card">
+<h3 style="font-size:15px;margin-bottom:6px">Security</h3>
+<div class="setting-row"><span class="icon-box navy"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg></span><div class="s-info"><b>Change Transaction PIN</b><small>Current PIN: 1234 • Change anytime</small></div><button onclick="openSheet('changePinSheet')" style="color:var(--blue);font-weight:700;font-size:13px">Change</button></div>
+<div class="setting-row"><span class="icon-box green"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></span><div class="s-info"><b>Biometric Login</b><small>Face ID / Fingerprint</small></div><div class="toggle on" onclick="this.classList.toggle('on')"></div></div>
+<div class="setting-row" style="border:none"><span class="icon-box orange"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg></span><div class="s-info"><b>Auto-Lock</b><small>Lock app after 2 minutes</small></div><div class="toggle on" onclick="this.classList.toggle('on')"></div></div>
+</div></div>
+<div class="section"><div class="white-card">
+<h3 style="font-size:15px;margin-bottom:6px">Notifications</h3>
+<div class="setting-row"><span class="icon-box blue"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 8a6 6 0 1 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.7 21a2 2 0 0 1-3.4 0"/></svg></span><div class="s-info"><b>Transaction Alerts</b><small>Push + SMS for every transaction</small></div><div class="toggle on" onclick="toggleNotif(this)"></div></div>
+<div class="setting-row"><span class="icon-box purple"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><path d="M22 6l-10 7L2 6"/></svg></span><div class="s-info"><b>Email Receipts</b><small>Send receipt to email after payment</small></div><div class="toggle on" onclick="this.classList.toggle('on')"></div></div>
+<div class="setting-row" style="border:none"><span class="icon-box pink"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2l2.4 5.6 6.1.6-4.6 4 1.3 6-5.2-3.1L6.8 18l1.3-6-4.6-4 6.1-.6L12 2z"/></svg></span><div class="s-info"><b>Promotions & Offers</b><small>Offers and new features</small></div><div class="toggle" onclick="this.classList.toggle('on')"></div></div>
+</div></div>
+<div class="section"><div class="white-card">
+<h3 style="font-size:15px;margin-bottom:6px">Preferences</h3>
+<div class="setting-row"><span class="icon-box grey"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg></span><div class="s-info"><b>Currency</b><small>Nigerian Naira (₦)</small></div><b style="font-size:13px">NGN ₦</b></div>
+<div class="setting-row"><span class="icon-box grey"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg></span><div class="s-info"><b>Language</b><small>English (Nigeria)</small></div><b style="font-size:13px">EN</b></div>
+<div class="setting-row" style="border:none" onclick="openSheet('aboutSheet')"><span class="icon-box teal"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M16 13H8M16 17H8"/></svg></span><div class="s-info"><b>Terms, Privacy & About</b><small>Read our policies</small></div><span>›</span></div>
+</div></div>
+</div>
+</div>
+<!-- BOTTOM NAV -->
+<div class="bottom-nav"><div class="nav-inner">
+<button class="nav-item active" id="navHome" onclick="showScreen('homeScreen')"><span class="nav-ic-bg"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M9 22V12h6v10"/></svg></span>Home</button>
+<button class="nav-item" id="navPayments" onclick="showScreen('paymentsScreen')"><span class="nav-ic-bg"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="5" width="20" height="14" rx="3"/><path d="M2 10h20"/></svg></span>Payments</button>
+<button onclick="openSheet('quickActionSheet')" style="flex:0"><span class="plus-btn"><svg class="ic-lg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 5v14M5 12h14"/></svg></span></button>
+<button class="nav-item" id="navProfile" onclick="showScreen('profileScreen')"><span class="nav-ic-bg"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg></span>Profile</button>
+<button class="nav-item" id="navSettings" onclick="showScreen('settingsScreen')"><span class="nav-ic-bg"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33h.01a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51h.01a1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82v.01a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></span>Settings</button>
+</div></div>
+
+<!-- SHEETS -->
+<div class="overlay" id="notificationsSheet" onclick="if(event.target===this)closeSheet('notificationsSheet')"><div class="sheet"><div class="sheet-handle"></div><div class="sheet-top"><h3>Notifications <span class="badge-count" id="notifCount">3 New</span></h3><button class="close-btn" onclick="closeSheet('notificationsSheet')">✕</button></div><div id="notifList"></div><button class="btn-outline" onclick="markAllRead()">Mark All As Read</button></div></div>
+
+<div class="overlay" id="quickActionSheet" onclick="if(event.target===this)closeSheet('quickActionSheet')"><div class="sheet"><div class="sheet-handle"></div><div class="sheet-top"><h3>Quick Actions</h3><button class="close-btn" onclick="closeSheet('quickActionSheet')">✕</button></div><div style="display:grid;grid-template-columns:1fr 1fr;gap:12px">
+<button class="white-card" style="text-align:left" onclick="closeSheet('quickActionSheet');openSheet('sendSheet')"><span class="icon-box blue"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 2L11 13M22 2l-7 20-4-9-9-4 20-7z"/></svg></span><b style="display:block;margin-top:10px;font-size:14px">Send Money</b><small style="color:var(--muted)">To any bank</small></button>
+<button class="white-card" style="text-align:left" onclick="closeSheet('quickActionSheet');openSheet('addMoneySheet')"><span class="icon-box green"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg></span><b style="display:block;margin-top:10px;font-size:14px">Add Money</b><small style="color:var(--muted)">Fund wallet</small></button>
+<button class="white-card" style="text-align:left" onclick="closeSheet('quickActionSheet');openSheet('airtimeSheet')"><span class="icon-box orange"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg></span><b style="display:block;margin-top:10px;font-size:14px">Airtime</b><small style="color:var(--muted)">Buy airtime</small></button>
+<button class="white-card" style="text-align:left" onclick="closeSheet('quickActionSheet');openSheet('savingsSheet')"><span class="icon-box purple"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg></span><b style="display:block;margin-top:10px;font-size:14px">Savings</b><small style="color:var(--muted)">Save & earn</small></button>
+</div></div></div>
+
+<div class="overlay" id="sendSheet" onclick="if(event.target===this)closeSheet('sendSheet')"><div class="sheet"><div class="sheet-handle"></div><div class="sheet-top"><h3>Send Money</h3><button class="close-btn" onclick="closeSheet('sendSheet')">✕</button></div>
+<div class="field"><label>Recipient Account Number</label><input type="tel" id="sendAcct" placeholder="e.g. 0123456789" maxlength="10"></div>
+<div class="field"><label>Bank</label><select id="sendBank"><option>Select Bank</option><option>Access Bank</option><option>GTBank</option><option>First Bank</option><option>UBA</option><option>OPay</option><option>Palmpay</option><option>Kuda</option><option>Moniepoint</option><option>Zenith Bank</option></select></div>
+<div class="field"><label>Recipient Name</label><input type="text" id="sendName" placeholder="e.g. Chiamaka Obi"></div>
+<div class="field"><label>Amount (₦)</label><div class="amount-input"><span>₦</span><input type="number" id="sendAmount" placeholder="0.00"></div></div>
+<div class="chip-row"><button class="chip" onclick="setAmt(5000,this)">₦5,000</button><button class="chip" onclick="setAmt(10000,this)">₦10,000</button><button class="chip" onclick="setAmt(20000,this)">₦20,000</button><button class="chip" onclick="setAmt(50000,this)">₦50,000</button></div>
+<div class="field" style="margin-top:14px"><label>Narration (Optional)</label><input type="text" id="sendNote" placeholder="e.g. For food"></div>
+<button class="btn-full" onclick="goToConfirm('send')">Continue →</button>
+<p style="text-align:center;font-size:12px;color:var(--muted);margin-top:10px">Transfer is free • Arrives in seconds • Secured by DE PRO TECH</p>
+</div></div>
+
+<div class="overlay" id="addMoneySheet" onclick="if(event.target===this)closeSheet('addMoneySheet')"><div class="sheet"><div class="sheet-handle"></div><div class="sheet-top"><h3>Add Money</h3><button class="close-btn" onclick="closeSheet('addMoneySheet')">✕</button></div>
+<div class="field"><label>Amount (₦)</label><div class="amount-input"><span>₦</span><input type="number" id="addAmount" placeholder="0.00"></div></div>
+<div class="chip-row"><button class="chip" onclick="setAddAmt(10000,this)">₦10,000</button><button class="chip" onclick="setAddAmt(25000,this)">₦25,000</button><button class="chip" onclick="setAddAmt(50000,this)">₦50,000</button><button class="chip" onclick="setAddAmt(100000,this)">₦100,000</button></div>
+<div class="field" style="margin-top:14px"><label>Payment Method</label><select id="addMethod"><option>Debit Card • • • • 4021</option><option>Bank Transfer</option><option>USSD</option></select></div>
+<button class="btn-full" onclick="goToConfirm('add')">Add Money →</button>
+<div style="background:#EFF6FF;border-radius:12px;padding:12px;margin-top:12px;font-size:12px;color:#1E40AF"><b>Your Account Number:</b> 8032 451 9021<br>Bank: DE PRO TECH MFB • Name: De Progress<br>Transfer to this account to fund instantly.</div>
+</div></div>
+
+<div class="overlay" id="airtimeSheet" onclick="if(event.target===this)closeSheet('airtimeSheet')"><div class="sheet"><div class="sheet-handle"></div><div class="sheet-top"><h3>Buy Airtime / Data</h3><button class="close-btn" onclick="closeSheet('airtimeSheet')">✕</button></div>
+<div style="display:flex;gap:8px;margin-bottom:14px"><button class="chip active" onclick="switchAirtime(this,'Airtime')">Airtime</button><button class="chip" onclick="switchAirtime(this,'Data')">Data</button></div>
+<div class="field"><label>Network</label><select id="airNetwork"><option>MTN</option><option>Glo</option><option>Airtel</option><option>9mobile</option></select></div>
+<div class="field"><label>Phone Number</label><input type="tel" id="airPhone" placeholder="0803 000 0000"></div>
+<div class="field"><label>Amount (₦)</label><div class="amount-input"><span>₦</span><input type="number" id="airAmount" placeholder="0.00"></div></div>
+<div class="chip-row"><button class="chip" onclick="setAirAmt(500,this)">₦500</button><button class="chip" onclick="setAirAmt(1000,this)">₦1,000</button><button class="chip" onclick="setAirAmt(2000,this)">₦2,000</button><button class="chip" onclick="setAirAmt(5000,this)">₦5,000</button></div>
+<button class="btn-full" style="margin-top:14px" onclick="goToConfirm('airtime')">Continue →</button>
+</div></div>
+<div class="overlay" id="billsSheet" onclick="if(event.target===this)closeSheet('billsSheet')"><div class="sheet"><div class="sheet-handle"></div><div class="sheet-top"><h3>Pay Bills</h3><button class="close-btn" onclick="closeSheet('billsSheet')">✕</button></div>
+<div class="field"><label>Bill Type</label><select id="billType"><option>Electricity - PHED</option><option>TV - DSTV</option><option>TV - GOTV</option><option>Internet - Starlink</option><option>Education - WAEC</option></select></div>
+<div class="field"><label>Customer / Meter / Card Number</label><input type="text" id="billNumber" placeholder="Enter number"></div>
+<div class="field"><label>Amount (₦)</label><div class="amount-input"><span>₦</span><input type="number" id="billAmount" placeholder="0.00"></div></div>
+<button class="btn-full" onclick="goToConfirm('bill')">Pay Bill →</button>
+</div></div>
+
+<div class="overlay" id="savingsSheet" onclick="if(event.target===this)closeSheet('savingsSheet')"><div class="sheet"><div class="sheet-handle"></div><div class="sheet-top"><h3>Savings Goals</h3><button class="close-btn" onclick="closeSheet('savingsSheet')">✕</button></div>
+<div class="field"><label>Goal Name</label><input type="text" id="goalName" placeholder="e.g. New Laptop"></div>
+<div class="field"><label>Target Amount (₦)</label><input type="number" id="goalTarget" placeholder="e.g. 500000"></div>
+<div class="field"><label>Amount To Save Now (₦)</label><input type="number" id="goalAmount" placeholder="e.g. 20000"></div>
+<button class="btn-full" onclick="createGoal()">Create Goal & Save →</button>
+<p style="font-size:12px;color:var(--muted);text-align:center;margin-top:10px">Earn up to 18% interest per year on all savings.</p>
+</div></div>
+
+<div class="overlay" id="confirmSheet" onclick="if(event.target===this)closeSheet('confirmSheet')"><div class="sheet"><div class="sheet-handle"></div><div class="sheet-top"><h3>Confirm Transaction</h3><button class="close-btn" onclick="closeSheet('confirmSheet')">✕</button></div>
+<div class="confirm-box" id="confirmBox"></div>
+<div class="field"><label>Enter Transaction PIN (Demo: 1234)</label><input type="password" id="txnPin" placeholder="• • • •" maxlength="4" inputmode="numeric" style="text-align:center;font-size:22px;letter-spacing:12px"></div>
+<p id="pinError" style="color:#DC2626;font-size:13px;font-weight:600;text-align:center;min-height:18px"></p>
+<button class="btn-blue" onclick="confirmTransaction()">Confirm & Pay →</button>
+<p style="text-align:center;font-size:11px;color:var(--muted);margin-top:10px">🔒 Secured with 256-bit encryption • DE PRO TECH</p>
+</div></div>
+
+<div class="overlay" id="successSheet" onclick="if(event.target===this)closeSheet('successSheet')"><div class="sheet"><div class="sheet-handle"></div><div style="text-align:center">
+<div class="success-icon"><svg class="ic-lg" viewBox="0 0 24 24" fill="none" stroke="#15803D" stroke-width="2.5"><path d="M20 6L9 17l-5-5"/></svg></div>
+<h3 style="font-size:20px">Transaction Successful</h3><p style="color:var(--muted);font-size:13px;margin-top:6px" id="successMsg">Your money has been sent successfully.</p>
+<div class="receipt" style="text-align:left;margin-top:16px"><div style="display:flex;justify-content:space-between"><span style="color:var(--muted);font-size:12px">Reference</span><b style="font-size:12px" id="receiptRef">DPT-829301</b></div><div style="display:flex;justify-content:space-between;margin-top:8px"><span style="color:var(--muted);font-size:12px">Date</span><b style="font-size:12px" id="receiptDate">19 Dec 2026</b></div><div style="display:flex;justify-content:space-between;margin-top:8px"><span style="color:var(--muted);font-size:12px">Status</span><b style="font-size:12px;color:#15803D">Successful ✓</b></div><div style="display:flex;justify-content:space-between;margin-top:8px"><span style="color:var(--muted);font-size:12px">New Balance</span><b style="font-size:12px" id="receiptBalance">₦0.00</b></div></div>
+<div class="btn-row" style="margin-top:16px"><button class="btn-outline" onclick="shareReceipt()">Share Receipt</button><button class="btn-blue" onclick="closeSheet('successSheet');openSheet('historySheet')">View History</button></div>
+<button class="btn-outline" style="margin-top:10px;border:none" onclick="closeSheet('successSheet')">Done</button>
+</div></div></div>
+
+<div class="overlay" id="historySheet" onclick="if(event.target===this)closeSheet('historySheet')"><div class="sheet"><div class="sheet-handle"></div><div class="sheet-top"><h3>Transaction History</h3><button class="close-btn" onclick="closeSheet('historySheet')">✕</button></div><div style="display:flex;gap:8px;margin-bottom:12px"><button class="chip active" onclick="filterTxn('all',this)">All</button><button class="chip" onclick="filterTxn('in',this)">Money In</button><button class="chip" onclick="filterTxn('out',this)">Money Out</button></div><div id="txnListFull"></div><button class="btn-outline" style="margin-top:12px" onclick="downloadStatement()">Download Statement (PDF)</button></div></div>
+
+<div class="overlay" id="editProfileSheet" onclick="if(event.target===this)closeSheet('editProfileSheet')"><div class="sheet"><div class="sheet-handle"></div><div class="sheet-top"><h3>Edit Profile</h3><button class="close-btn" onclick="closeSheet('editProfileSheet')">✕</button></div>
+<div class="field"><label>Full Name</label><input type="text" id="editName" value="De Progress"></div>
+<div class="field"><label>Email</label><input type="email" id="editEmail" value="david@deprotech.ng"></div>
+<div class="field"><label>Phone Number</label><input type="tel" id="editPhone" value="0803 452 9021"></div>
+<button class="btn-full" onclick="saveProfile()">Save Changes</button></div></div>
+
+<div class="overlay" id="changePinSheet" onclick="if(event.target===this)closeSheet('changePinSheet')"><div class="sheet"><div class="sheet-handle"></div><div class="sheet-top"><h3>Change Transaction PIN</h3><button class="close-btn" onclick="closeSheet('changePinSheet')">✕</button></div>
+<div class="field"><label>Current PIN</label><input type="password" id="oldPin" placeholder="Current PIN" maxlength="4"></div>
+<div class="field"><label>New PIN (4 digits)</label><input type="password" id="newPin" placeholder="New PIN" maxlength="4"></div>
+<div class="field"><label>Confirm New PIN</label><input type="password" id="confirmNewPin" placeholder="Confirm PIN" maxlength="4"></div>
+<button class="btn-full" onclick="changePin()">Update PIN</button></div></div>
+
+<div class="overlay" id="forgotSheet" onclick="if(event.target===this)closeSheet('forgotSheet')"><div class="sheet"><div class="sheet-handle"></div><div class="sheet-top"><h3>Reset PIN</h3><button class="close-btn" onclick="closeSheet('forgotSheet')">✕</button></div><p style="font-size:14px;color:var(--muted)">For this demo, your PIN is <b style="color:#0F172A">1234</b>. In the live version, we will send a secure OTP to your email and phone to reset your PIN.</p><button class="btn-full" style="margin-top:16px" onclick="closeSheet('forgotSheet')">I Understand</button></div></div>
+
+<div class="overlay" id="aboutSheet" onclick="if(event.target===this)closeSheet('aboutSheet')"><div class="sheet"><div class="sheet-handle"></div><div class="sheet-top"><h3>About DE PRO TECH</h3><button class="close-btn" onclick="closeSheet('aboutSheet')">✕</button></div>
+<div class="legal-text"><p><b>DE PRO TECH</b> is a modern digital banking platform built for Nigerians. Send money, pay bills, buy airtime, and save — all in one secure app.</p>
+<h4>Terms of Service</h4><p>1. You must be 18 years or older to use DE PRO TECH. 2. You are responsible for keeping your PIN secret. Never share your PIN with anyone, including DE PRO TECH staff. 3. All transactions are final after confirmation with your PIN. 4. DE PRO TECH will never ask for your PIN via call, SMS, or email. 5. Daily transfer limit is ₦5,000,000 for verified accounts.</p>
+<h4>Privacy Policy</h4><p>We collect only the information needed to provide banking services: your name, email, phone, and transaction history. We do NOT sell your data to third parties. Your data is encrypted with 256-bit encryption and stored securely. You can request deletion of your data at any time by contacting support@deprotech.ng.</p>
+<h4>Security</h4><p>Every transaction requires your 4-digit PIN. Your balance is hidden by default in public mode. The app auto-locks after inactivity. If you notice any suspicious activity, change your PIN immediately and contact support.</p>
+<h4>Contact</h4><p>Email: support@deprotech.ng<br>Phone: +234 803 452 9021<br>Address: Port Harcourt, Rivers State, Nigeria<br>Version: 2.0.0</p></div>
+<button class="btn-full" onclick="closeSheet('aboutSheet')">Close</button></div></div>
+
+<div class="overlay" id="kycSheet" onclick="if(event.target===this)closeSheet('kycSheet')"><div class="sheet"><div class="sheet-handle"></div><div class="sheet-top"><h3>Account & KYC</h3><button class="close-btn" onclick="closeSheet('kycSheet')">✕</button></div><div class="confirm-box"><div class="confirm-row"><span>Full Name</span><b id="kycName">De Progress</b></div><div class="confirm-row"><span>Account Number</span><b>8032 451 9021</b></div><div class="confirm-row"><span>Bank</span><b>DE PRO TECH MFB</b></div><div class="confirm-row"><span>BVN</span><b>•• ••• 9021 Verified</b></div><div class="confirm-row"><span>NIN</span><b>•• ••• 4512 Verified</b></div><div class="confirm-row"><span>Level</span><b style="color:#15803D">Level 2 • Verified</b></div><div class="confirm-row"><span>Daily Limit</span><b>₦5,000,000</b></div></div><p style="font-size:12px;color:var(--muted)">Your identity is verified. You can send up to ₦5,000,000 per day.</p></div></div>
+
+<div class="overlay" id="cardsSheet" onclick="if(event.target===this)closeSheet('cardsSheet')"><div class="sheet"><div class="sheet-handle"></div><div class="sheet-top"><h3>My Cards</h3><button class="close-btn" onclick="closeSheet('cardsSheet')">✕</button></div><div style="background:linear-gradient(135deg,#0B1B3A,#2563EB);border-radius:18px;padding:20px;color:#fff"><p style="font-size:12px;opacity:.8">DE PRO TECH • VIRTUAL CARD</p><h3 style="font-size:20px;letter-spacing:2px;margin:16px 0">5399 •••• •••• 4021</h3><div style="display:flex;justify-content:space-between;font-size:12px"><span>DE PROGRESS<br><small style="opacity:.7">CARD HOLDER</small></span><span>12/29<br><small style="opacity:.7">EXPIRY</small></span><span>•••<br><small style="opacity:.7">CVV</small></span></div></div><button class="btn-full" style="margin-top:14px" onclick="showToast('Card details copied')">Copy Card Details</button></div></div>
+
+<div class="overlay" id="supportSheet" onclick="if(event.target===this)closeSheet('supportSheet')"><div class="sheet"><div class="sheet-handle"></div><div class="sheet-top"><h3>Help & Support</h3><button class="close-btn" onclick="closeSheet('supportSheet')">✕</button></div><p style="font-size:14px;color:var(--muted)">Chat with us 24/7. Average response time is under 5 minutes.</p><div class="field" style="margin-top:14px"><label>What do you need help with?</label><input type="text" id="supportMsg" placeholder="Type your message..."></div><button class="btn-full" onclick="sendSupport()">Send Message →</button></div></div>
+
+<div id="toast" class="toast"></div>
+<script>
+let balance = 245850;
+let showBalance = true;
+let userPIN = "1234";
+let loginPinInput = "";
+let currentAction = null;
+let currentTxn = null;
+let airtimeType = "Airtime";
+let txnFilter = "all";
+let userName = "De Progress";
+let notifications = [
+  {title:"Money Received", desc:"You received ₦50,000 from Chiamaka Obi", time:"2 mins ago", icon:"green", svg:'<path d="M12 5v14M5 12h14"/>'},
+  {title:"Airtime Purchase Successful", desc:"₦2,000 MTN Airtime to 0803 452 9021", time:"1 hour ago", icon:"orange", svg:'<path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/>'},
+  {title:"Savings Interest Added", desc:"₦1,250 interest added to your House Rent goal", time:"Yesterday", icon:"purple", svg:'<circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/>'}
+];
+let transactions = [
+  {name:"Chiamaka Obi", bank:"OPay • Transfer", amt:50000, type:"in", date:"Today, 9:12 AM", icon:"green"},
+  {name:"MTN Airtime", bank:"Airtime Purchase", amt:-2000, type:"out", date:"Today, 8:30 AM", icon:"orange"},
+  {name:"DSTV Subscription", bank:"Bills • Compact", amt:-12500, type:"out", date:"Yesterday, 6:45 PM", icon:"purple"},
+  {name:"Salary - DE PRO TECH", bank:"Monthly Salary", amt:180000, type:"in", date:"Yesterday, 9:00 AM", icon:"blue"},
+  {name:"Shoprite Port Harcourt", bank:"Card Payment", amt:-15400, type:"out", date:"18 Dec, 4:20 PM", icon:"pink"},
+  {name:"Kelvin Power", bank:"Transfer to GTBank", amt:-25000, type:"out", date:"17 Dec, 11:05 AM", icon:"teal"}
+];
+function fmt(n){return "₦" + n.toLocaleString('en-NG',{minimumFractionDigits:2})}
+function updateBalance(){document.getElementById('balanceText').innerText = showBalance ? fmt(balance) : "₦ • • • • • •"; document.getElementById('receiptBalance').innerText = fmt(balance)}
+function toggleBalance(){showBalance=!showBalance;updateBalance()}
+function renderTxns(){
+  let list = transactions.filter(t=> txnFilter==='all' ? true : txnFilter==='in' ? t.type==='in' : t.type==='out');
+  let html = list.map(t=>`<div class="txn-item"><span class="icon-box ${t.icon}"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">${t.icon==='green'&&t.type==='in'?'<path d="M12 19V5M5 12l7-7 7 7"/>':t.type==='in'?'<path d="M12 19V5M5 12l7-7 7 7"/>':'<path d="M12 5v14M5 12h14"/>'}</svg></span><div class="txn-info"><b>${t.name}</b><small>${t.bank} • ${t.date}</small></div><div class="txn-amt"><b class="${t.type==='in'?'plus':'minus'}">${t.type==='in'?'+':'-'}${fmt(Math.abs(t.amt))}</b><small>${t.type==='in'?'Credit':'Debit'}</small></div></div>`).join('');
+  document.getElementById('txnListHome').innerHTML = html.slice(0,1200) + (list.length>3?'':'');
+  document.getElementById('txnListFull').innerHTML = html;
+}
+function renderNotifs(){
+  document.getElementById('notifList').innerHTML = notifications.map(n=>`<div class="notif-item"><span class="icon-box ${n.icon}"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">${n.svg}</svg></span><div style="flex:1"><b style="font-size:14px">${n.title}</b><p style="font-size:12.5px;color:var(--muted);margin-top:2px">${n.desc}</p><small style="font-size:11px;color:#94A3B8">${n.time}</small></div></div>`).join('');
+}
+function showToast(msg){let t=document.getElementById('toast');t.innerText=msg;t.style.display='block';setTimeout(()=>t.style.display='none',2800)}
+function openSheet(id){document.getElementById(id).classList.add('show');document.body.style.overflow='hidden'}
+function closeSheet(id){document.getElementById(id).classList.remove('show');document.body.style.overflow=''}
+function showScreen(id){
+  ['homeScreen','paymentsScreen','profileScreen','settingsScreen'].forEach(s=>document.getElementById(s).classList.add('hidden'));
+  document.getElementById(id).classList.remove('hidden');
+  document.querySelectorAll('.nav-item').forEach(e=>e.classList.remove('active'));
+  if(id==='homeScreen')document.getElementById('navHome').classList.add('active');
+  if(id==='paymentsScreen')document.getElementById('navPayments').classList.add('active');
+  if(id==='profileScreen')document.getElementById('navProfile').classList.add('active');
+  if(id==='settingsScreen')document.getElementById('navSettings').classList.add('active');
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+function enterPin(d){
+  if(loginPinInput.length>=4) return;
+  loginPinInput+=d; updatePinDots();
+  if(loginPinInput.length===4){
+    setTimeout(()=>{
+      if(loginPinInput===userPIN){
+        document.getElementById('loginScreen').style.display='none';
+        document.getElementById('mainApp').style.display='block';
+        document.querySelector('.bottom-nav').style.display='block';
+        showToast('Welcome back, '+userName);
+        loginPinInput=""; updatePinDots();
+      } else {
+        document.getElementById('loginError').innerText='Incorrect PIN. Try 1234 for demo.';
+        loginPinInput=""; updatePinDots();
+        setTimeout(()=>document.getElementById('loginError').innerText='',2000);
+      }
+    },250);
+  }
+}
+function updatePinDots(){let dots=document.querySelectorAll('.pin-dot');dots.forEach((d,i)=>{d.classList.toggle('filled', i<loginPinInput.length)})}
+function deletePin(){loginPinInput=loginPinInput.slice(0,-1);updatePinDots()}
+function clearPin(){loginPinInput="";updatePinDots()}
+function logout(){document.getElementById('loginScreen').style.display='flex';loginPinInput="";updatePinDots();showToast('Logged out securely')}
+function setAmt(v,el){document.getElementById('sendAmount').value=v;document.querySelectorAll('#sendSheet .chip').forEach(c=>c.classList.remove('active'));el.classList.add('active')}
+function setAddAmt(v,el){document.getElementById('addAmount').value=v;document.querySelectorAll('#addMoneySheet .chip').forEach(c=>c.classList.remove('active'));el.classList.add('active')}
+function setAirAmt(v,el){document.getElementById('airAmount').value=v;document.querySelectorAll('#airtimeSheet .chip').forEach(c=>c.classList.remove('active'));el.classList.add('active')}
+function switchAirtime(el,type){airtimeType=type;document.querySelectorAll('#airtimeSheet .chip').forEach(c=>c.classList.remove('active'));el.classList.add('active')}
+function goToConfirm(type){
+  currentAction=type;
+  let html="", amt=0, title="";
+  if(type==='send'){
+    let name=document.getElementById('sendName').value.trim();
+    let acct=document.getElementById('sendAcct').value.trim();
+    let bank=document.getElementById('sendBank').value;
+    amt=parseFloat(document.getElementById('sendAmount').value);
+    if(!acct||acct.length<10){showToast('Enter a valid 10-digit account number');return}
+    if(!name){showToast('Enter recipient name');return}
+    if(!amt||amt<100){showToast('Enter amount of at least ₦100');return}
+    if(amt>balance){showToast('Insufficient balance');return}
+    if(bank==='Select Bank'){showToast('Select bank');return}
+    currentTxn={name:name,bank:bank+' • '+acct,amt:amt,type:'out',date:'Just now',icon:'blue',desc:'Transfer to '+name};
+    html=`<div class="confirm-row"><span>Recipient</span><b>${name}</b></div><div class="confirm-row"><span>Bank</span><b>${bank}</b></div><div class="confirm-row"><span>Account</span><b>${acct}</b></div><div class="confirm-row"><span>Amount</span><b>${fmt(amt)}</b></div><div class="confirm-row"><span>Fee</span><b style="color:#16A34A">FREE</b></div><div class="confirm-row" style="border-top:1px solid #E2E8F0;margin-top:6px;padding-top:10px"><span>Total</span><b style="font-size:16px">${fmt(amt)}</b></div>`;
+  }
+  if(type==='add'){
+   amt=parseFloat(document.getElementById('addAmount').value);
+    if(!amt||amt<100){showToast('Enter amount of at least ₦100');return}
+    currentTxn={name:"Add Money - Card",bank:"Debit Card • • • • 4021",amt:amt,type:'in',date:'Just now',icon:'green',desc:'Wallet funding'};
+    html=`<div class="confirm-row"><span>Method</span><b>${document.getElementById('addMethod').value}</b></div><div class="confirm-row"><span>Amount</span><b>${fmt(amt)}</b></div><div class="confirm-row"><span>Fee</span><b style="color:#16A34A">FREE</b></div><div class="confirm-row" style="border-top:1px solid #E2E8F0;margin-top:6px;padding-top:10px"><span>Total</span><b style="font-size:16px">${fmt(amt)}</b></div>`;
+  }
+  if(type==='airtime'){
+    amt=parseFloat(document.getElementById('airAmount').value);
+    let phone=document.getElementById('airPhone').value.trim();
+    if(!phone){showToast('Enter phone number');return}
+    if(!amt||amt<100){showToast('Enter amount of at least ₦100');return}
+    if(amt>balance){showToast('Insufficient balance');return}
+    currentTxn={name:document.getElementById('airNetwork').value+' '+airtimeType, bank:phone, amt:amt, type:'out', date:'Just now', icon:'orange', desc:airtimeType+' purchase'};
+    html=`<div class="confirm-row"><span>Type</span><b>${airtimeType}</b></div><div class="confirm-row"><span>Network</span><b>${document.getElementById('airNetwork').value}</b></div><div class="confirm-row"><span>Phone</span><b>${phone}</b></div><div class="confirm-row"><span>Amount</span><b>${fmt(amt)}</b></div><div class="confirm-row" style="border-top:1px solid #E2E8F0;margin-top:6px;padding-top:10px"><span>Total</span><b style="font-size:16px">${fmt(amt)}</b></div>`;
+  }
+  if(type==='bill'){
+    amt=parseFloat(document.getElementById('billAmount').value);
+    let num=document.getElementById('billNumber').value.trim();
+    if(!num){showToast('Enter customer / meter number');return}
+    if(!amt||amt<100){showToast('Enter amount of at least ₦100');return}
+    if(amt>balance){showToast('Insufficient balance');return}
+    currentTxn={name:document.getElementById('billType').value, bank:num, amt:amt, type:'out', date:'Just now', icon:'purple', desc:'Bill payment'};
+    html=`<div class="confirm-row"><span>Bill</span><b>${document.getElementById('billType').value}</b></div><div class="confirm-row"><span>Number</span><b>${num}</b></div><div class="confirm-row"><span>Amount</span><b>${fmt(amt)}</b></div><div class="confirm-row" style="border-top:1px solid #E2E8F0;margin-top:6px;padding-top:10px"><span>Total</span><b style="font-size:16px">${fmt(amt)}</b></div>`;
+  }
+  document.getElementById('confirmBox').innerHTML=html;
+  document.getElementById('txnPin').value=''; document.getElementById('pinError').innerText='';
+  ['sendSheet','addMoneySheet','airtimeSheet','billsSheet'].forEach(id=>closeSheet(id));
+  openSheet('confirmSheet');
+  setTimeout(()=>document.getElementById('txnPin').focus(),300);
+}
+function confirmTransaction(){
+  let pin=document.getElementById('txnPin').value;
+  if(pin!==userPIN){document.getElementById('pinError').innerText='Incorrect PIN. Your PIN is '+userPIN+' for demo.';return}
+  if(currentTxn.type==='out') balance-=currentTxn.amt; else balance+=currentTxn.amt;
+  transactions.unshift(currentTxn);
+  notifications.unshift({title: currentTxn.type==='in'?'Money Received':'Payment Successful', desc: currentTxn.desc + ' • ' + fmt(currentTxn.amt), time:'Just now', icon: currentTxn.icon, svg:'<path d="M12 5v14M5 12h14"/>'});
+  updateBalance(); renderTxns(); renderNotifs();
+ document.getElementById('receiptRef').innerText='DPT-'+Math.floor(100000+Math.random()*899999);
+  document.getElementById('receiptDate').innerText=new Date().toLocaleDateString('en-NG',{day:'numeric',month:'short',year:'numeric'})+' • '+new Date().toLocaleTimeString('en-NG',{hour:'2-digit',minute:'2-digit'});
+  document.getElementById('successMsg').innerText = currentTxn.type==='in' ? fmt(currentTxn.amt)+' has been added to your wallet.' : fmt(currentTxn.amt)+' sent successfully to '+currentTxn.name+'.';
+  closeSheet('confirmSheet'); openSheet('successSheet');
+  // Clear inputs
+  ['sendAmount','addAmount','airAmount','billAmount'].forEach(id=>{let el=document.getElementById(id); if(el) el.value=''});
+}
+function shareReceipt(){
+  // Build a beautiful receipt IMAGE like Opay / Palmpay
+  const canvas = document.createElement('canvas');
+  canvas.width = 1080;
+  canvas.height = 1450;
+  const ctx = canvas.getContext('2d');
+
+  // Background - soft blue-grey, not full white
+  const bg = ctx.createLinearGradient(0, 0, 0, 1450);
+  bg.addColorStop(0, '#DCE3F0');
+  bg.addColorStop(1, '#EFF2F8');
+  ctx.fillStyle = bg;
+  ctx.fillRect(0, 0, 1080, 1450);
+
+  // White receipt card
+  ctx.fillStyle = '#FFFFFF';
+  ctx.beginPath();
+  ctx.roundRect(50, 50, 980, 1180, 40);
+  ctx.fill();
+  ctx.shadowColor = 'rgba(0,0,0,0.08)';
+  ctx.shadowBlur = 20;
+
+  // Top bar - Navy
+  ctx.fillStyle = '#0B1B3A';
+  ctx.beginPath();
+  ctx.roundRect(50, 50, 980, 220, [40, 40, 0, 0]);
+  ctx.fill();
+  ctx.shadowBlur = 0;
+
+  // Logo text
+  ctx.fillStyle = '#FFFFFF';
+  ctx.font = '800 42px Inter, Arial';
+  ctx.textAlign = 'left';
+  ctx.fillText('DE PRO TECH', 90, 135);
+  ctx.font = '500 26px Inter, Arial';
+  ctx.fillStyle = '#CBD5E1';
+  ctx.fillText('Digital Banking  •  Secure & Fast', 90, 185);
+
+  ctx.fillStyle = '#FFFFFF';
+  ctx.font = '800 28px Inter, Arial';
+  ctx.textAlign = 'right';
+  ctx.fillText('RECEIPT', 990, 135);
+
+  // Success circle - Green
+  ctx.beginPath();
+  ctx.arc(540, 410, 85, 0, Math.PI * 2);
+  ctx.fillStyle = '#DCFCE7';
+  ctx.fill();
+  ctx.beginPath();
+  ctx.arc(540, 410, 62, 0, Math.PI * 2);
+  ctx.fillStyle = '#16A34A';
+  ctx.fill();
+  // Checkmark
+  ctx.strokeStyle = '#FFFFFF';
+  ctx.lineWidth = 10;
+  ctx.lineCap = 'round';
+  ctx.lineJoin = 'round';
+  ctx.beginPath();
+  ctx.moveTo(505, 410);
+  ctx.lineTo(532, 438);
+  ctx.lineTo(578, 382);
+  ctx.stroke();
+
+  // Status
+  ctx.fillStyle = '#0F172A';
+  ctx.font = '800 38px Inter, Arial';
+  ctx.textAlign = 'center';
+  ctx.fillText('Transaction Successful', 540, 560);
+
+  // Amount
+  const amtText = currentTxn ? '₦' + currentTxn.amt.toLocaleString('en-NG') + '.00' : '₦0.00';
+  ctx.fillStyle = '#0B1B3A';
+  ctx.font = '900 68px Inter, Arial';
+  ctx.fillText(amtText, 540, 650);
+
+  ctx.fillStyle = '#64748B';
+  ctx.font = '500 26px Inter, Arial';
+  ctx.fillText(currentTxn ? currentTxn.desc : 'Transfer', 540, 695);
+
+  // Dashed line
+  ctx.strokeStyle = '#CBD5E1';
+  ctx.lineWidth = 2;
+  ctx.setLineDash([12, 12]);
+  ctx.beginPath();
+  ctx.moveTo(110, 750);
+  ctx.lineTo(970, 750);
+  ctx.stroke();
+  ctx.setLineDash([]);
+
+  // Details
+  function row(label, value, y, bold){
+    ctx.textAlign = 'left';
+    ctx.fillStyle = '#64748B';
+    ctx.font = '500 28px Inter, Arial';
+    ctx.fillText(label, 110, y);
+    ctx.textAlign = 'right';
+    ctx.fillStyle = '#0F172A';
+    ctx.font = (bold ? '700' : '600') + ' 28px Inter, Arial';
+    ctx.fillText(value, 970, y);
+}
+   row('Recipient', currentTxn ? currentTxn.name : '-', 820, true);
+  row('Bank / Details', currentTxn ? currentTxn.bank : '-', 880, false);
+  row('Reference', document.getElementById('receiptRef').innerText, 940, false);
+  row('Date', document.getElementById('receiptDate').innerText, 1000, false);
+  row('New Balance', fmt(balance), 1060, true);
+  row('Status', 'Successful', 1120, true);
+
+  // Footer
+  ctx.fillStyle = '#64748B';
+  ctx.font = '500 24px Inter, Arial';
+  ctx.textAlign = 'center';
+  ctx.fillText('Thank you for using DE PRO TECH', 540, 1300);
+  ctx.fillStyle = '#2563EB';
+  ctx.font = '700 24px Inter, Arial';
+  ctx.fillText('support@deprotech.ng  •  Port Harcourt, Nigeria', 540, 1340);
+
+  // Convert to image file and share like real MFB
+  canvas.toBlob(async (blob) => {
+    const file = new File([blob], 'DE-PRO-TECH-Receipt.png', { type: 'image/png' });
+    const shareData = {
+      title: 'DE PRO TECH Receipt',
+      text: 'My DE PRO TECH Receipt - ' + amtText,
+      files: [file]
+    };
+    try {
+      if (navigator.canShare && navigator.canShare({ files: [file] })) {
+        await navigator.share(shareData);
+        showToast('Receipt shared successfully');
+      } else {
+        // Fallback: download the image if share with files is not supported
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = 'DE-PRO-TECH-Receipt.png';
+        a.click();
+        URL.revokeObjectURL(url);
+        showToast('Receipt image downloaded - you can share it now');
+      }
+    } catch (err) {
+      // User cancelled share - do nothing
+      if (err.name !== 'AbortError') {
+        // Last fallback: copy text
+        const text = `DE PRO TECH Receipt\nRef: ${document.getElementById('receiptRef').innerText}\nAmount: ${amtText}\nBalance: ${fmt(balance)}`;
+        if (navigator.clipboard) navigator.clipboard.writeText(text);
+        showToast('Receipt copied');
+      }
+    }
+  }, 'image/png');
+}
+function filterTxn(type,el){txnFilter=type;document.querySelectorAll('#historySheet .chip').forEach(c=>c.classList.remove('active'));el.classList.add('active');renderTxns()}
+function downloadStatement(){showToast('Statement downloaded - Check your downloads')}
+function createGoal(){
+  let name=document.getElementById('goalName').value.trim();
+  let target=parseFloat(document.getElementById('goalTarget').value);
+  let amt=parseFloat(document.getElementById('goalAmount').value);
+  if(!name||!target||!amt){showToast('Fill all goal fields');return}
+  if(amt>balance){showToast('Insufficient balance');return}
+  balance-=amt; updateBalance();
+  notifications.unshift({title:'Savings Goal Created', desc:`${name} • Saved ${fmt(amt)} of ${fmt(target)}`, time:'Just now', icon:'purple', svg:'<circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/>'});
+  renderNotifs(); closeSheet('savingsSheet'); showToast('Goal created: '+name);
+}
+function saveProfile(){
+  userName=document.getElementById('editName').value.trim()||userName;
+  let email=document.getElementById('editEmail').value.trim();
+  document.getElementById('userNameDisplay').innerText=userName;
+  document.getElementById('profileName').innerText=userName;
+  document.getElementById('kycName').innerText=userName;
+  document.getElementById('userEmailDisplay').innerText=email;
+  document.getElementById('profileEmail').innerText=email;
+  document.getElementById('avatarLetter').innerText=userName.charAt(0).toUpperCase();
+  document.getElementById('avatar2').innerText=userName.charAt(0).toUpperCase();
+  closeSheet('editProfileSheet'); showToast('Profile updated successfully');
+}
+function changePin(){
+  let oldP=document.getElementById('oldPin').value;
+  let newP=document.getElementById('newPin').value;
+  let conf=document.getElementById('confirmNewPin').value;
+  if(oldP!==userPIN){showToast('Current PIN is incorrect');return}
+  if(newP.length!==4||newP!==conf){showToast('New PIN must be 4 digits and match');return}
+  userPIN=newP; closeSheet('changePinSheet'); showToast('Transaction PIN updated successfully');
+    }
+  function markAllRead(){document.getElementById('notifDot').style.display='none';document.getElementById('notifCount').innerText='0 New';showToast('All notifications marked as read')}
+function toggleNotif(el){el.classList.toggle('on');showToast(el.classList.contains('on')?'Transaction alerts ON':'Transaction alerts OFF')}
+function sendSupport(){let m=document.getElementById('supportMsg').value.trim();if(!m){showToast('Type a message first');return}document.getElementById('supportMsg').value='';closeSheet('supportSheet');showToast('Message sent. Support will reply in 5 mins')}
+function setGreeting(){let h=new Date().getHours();let g=h<12?'Good Morning':h<17?'Good Afternoon':'Good Evening';document.getElementById('greetingText').innerText=g+' 👋'}
+setGreeting(); updateBalance(); renderTxns(); renderNotifs();
+document.querySelector('.bottom-nav').style.display='none';
+document.getElementById('mainApp').style.display='none';
+</script>
+</body>
+</html>
