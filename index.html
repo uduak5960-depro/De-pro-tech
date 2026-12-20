@@ -74,7 +74,7 @@ input,select,textarea{font-family:inherit;outline:none}
 .quick-item .icon-box{margin:0 auto 8px;width:40px;height:40px}
 .quick-item span{font-size:11.5px;font-weight:600;display:block;line-height:1.2}
 .quick-item small{font-size:10px;color:var(--muted)}
-  
+
 /* CARDS */
 .white-card{background:#fff;border-radius:var(--radius);padding:18px;border:1px solid #EDF0F5;box-shadow:0 4px 14px rgba(0,0,0,.04)}
 .txn-item{display:flex;align-items:center;gap:12px;padding:13px 0;border-bottom:1px solid #F1F5F9}
@@ -94,7 +94,7 @@ input,select,textarea{font-family:inherit;outline:none}
 .promo{background:linear-gradient(135deg,#0EA5A4,#2563EB);border-radius:20px;padding:18px;color:#fff;display:flex;gap:14px;align-items:center}
 .promo b{font-size:15px;display:block}
 .promo p{font-size:12px;opacity:.9;margin-top:3px}
-
+  
 /* FORM */
 .field{margin-bottom:14px}
 .field label{font-size:13px;font-weight:600;display:block;margin-bottom:7px}
@@ -112,7 +112,7 @@ input,select,textarea{font-family:inherit;outline:none}
 .btn-outline{width:100%;padding:14px;border-radius:12px;background:#fff;border:1px solid var(--line);font-weight:700;font-size:14px}
 .btn-row{display:flex;gap:10px}
 .btn-row button{flex:1}
-  
+
 /* BOTTOM SHEET - NOT FULLSCREEN */
 .overlay{position:fixed;inset:0;background:rgba(15,23,42,.55);backdrop-filter:blur(2px);z-index:1000;display:none;align-items:flex-end;justify-content:center}
 .overlay.show{display:flex}
@@ -177,10 +177,10 @@ input,select,textarea{font-family:inherit;outline:none}
 <div class="login-footer">Demo PIN: <b>1234</b> &nbsp;•&nbsp; <span onclick="openSheet('forgotSheet')" style="color:#fff;text-decoration:underline;cursor:pointer">Forgot PIN?</span><br><br>Protected by DE PRO TECH Security • v2.0.0</div>
 </div>
 
-<div class="app" id it"mainApp">
+<div class="app" id="mainApp">
 <!-- TOPBAR -->
 <div class="topbar">
-<div class="user-info"><div class="avatar" id="avatarLetter">D</div><div class="greet"><small id="greetingText">Hello 👋</small><b id="userNameDisplay">De Progress</b><small id="userEmailDisplay" style="font-size:11px">@deprotech.ng</small></div></div>
+<div class="user-info"><div class="avatar" id="avatarLetter">D</div><div class="greet"><small id="greetingText">Good Evening 👋</small><b id="userNameDisplay">De Progress</b><small id="userEmailDisplay" style="font-size:11px">@deprotech.ng</small></div></div>
 <div class="top-actions">
 <button class="top-btn" onclick="openSheet('notificationsSheet')"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M18 8a6 6 0 1 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.7 21a2 2 0 0 1-3.4 0"/></svg><span class="dot-notif" id="notifDot"></span></button>
 <button class="top-btn" onclick="showScreen('settingsScreen')"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33h.01a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51h.01a1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82v.01a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></button>
@@ -192,7 +192,7 @@ input,select,textarea{font-family:inherit;outline:none}
 <div class="balance-card">
 <div class="balance-top"><span>Total Balance</span><button class="eye-btn" onclick="toggleBalance()"><svg id="eyeIcon" class="ic-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg></button></div>
 <div class="balance-amount" id="balanceText">₦245,850.00</div>
-<div class="acct">DE PRO TECH • <span id="acctNum">701 967 6573</span> &nbsp;•&nbsp; Savings Account</div>
+<div class="acct">DE PRO TECH • <span id="acctNum">8032 451 9021</span> &nbsp;•&nbsp; Savings Account</div>
 <div class="balance-actions">
 <button class="b-action primary" onclick="openSheet('addMoneySheet')"><svg class="ic-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 5v14M5 12h14"/></svg> Add Money</button>
 <button class="b-action" onclick="openSheet('sendSheet')">Send Money</button>
@@ -367,7 +367,7 @@ input,select,textarea{font-family:inherit;outline:none}
 <h4>Terms of Service</h4><p>1. You must be 18 years or older to use DE PRO TECH. 2. You are responsible for keeping your PIN secret. Never share your PIN with anyone, including DE PRO TECH staff. 3. All transactions are final after confirmation with your PIN. 4. DE PRO TECH will never ask for your PIN via call, SMS, or email. 5. Daily transfer limit is ₦5,000,000 for verified accounts.</p>
 <h4>Privacy Policy</h4><p>We collect only the information needed to provide banking services: your name, email, phone, and transaction history. We do NOT sell your data to third parties. Your data is encrypted with 256-bit encryption and stored securely. You can request deletion of your data at any time by contacting support@deprotech.ng.</p>
 <h4>Security</h4><p>Every transaction requires your 4-digit PIN. Your balance is hidden by default in public mode. The app auto-locks after inactivity. If you notice any suspicious activity, change your PIN immediately and contact support.</p>
-<h4>Contact</h4><p>Email: support@deprotech.ng<br>Phone: +234 701 967 6573<br>Address: Akwa lbom State, Nigeria<br>Version: 2.0.0</p></div>
+<h4>Contact</h4><p>Email: support@deprotech.ng<br>Phone: +234 803 452 9021<br>Address: Port Harcourt, Rivers State, Nigeria<br>Version: 2.0.0</p></div>
 <button class="btn-full" onclick="closeSheet('aboutSheet')">Close</button></div></div>
 
 <div class="overlay" id="kycSheet" onclick="if(event.target===this)closeSheet('kycSheet')"><div class="sheet"><div class="sheet-handle"></div><div class="sheet-top"><h3>Account & KYC</h3><button class="close-btn" onclick="closeSheet('kycSheet')">✕</button></div><div class="confirm-box"><div class="confirm-row"><span>Full Name</span><b id="kycName">De Progress</b></div><div class="confirm-row"><span>Account Number</span><b>8032 451 9021</b></div><div class="confirm-row"><span>Bank</span><b>DE PRO TECH MFB</b></div><div class="confirm-row"><span>BVN</span><b>•• ••• 9021 Verified</b></div><div class="confirm-row"><span>NIN</span><b>•• ••• 4512 Verified</b></div><div class="confirm-row"><span>Level</span><b style="color:#15803D">Level 2 • Verified</b></div><div class="confirm-row"><span>Daily Limit</span><b>₦5,000,000</b></div></div><p style="font-size:12px;color:var(--muted)">Your identity is verified. You can send up to ₦5,000,000 per day.</p></div></div>
@@ -397,7 +397,7 @@ let transactions = [
   {name:"MTN Airtime", bank:"Airtime Purchase", amt:-2000, type:"out", date:"Today, 8:30 AM", icon:"orange"},
   {name:"DSTV Subscription", bank:"Bills • Compact", amt:-12500, type:"out", date:"Yesterday, 6:45 PM", icon:"purple"},
   {name:"Salary - DE PRO TECH", bank:"Monthly Salary", amt:180000, type:"in", date:"Yesterday, 9:00 AM", icon:"blue"},
-  {name:"Shoprite akwa ibom", bank:"Card Payment", amt:-15400, type:"out", date:"18 Dec, 4:20 PM", icon:"pink"},
+  {name:"Shoprite Port Harcourt", bank:"Card Payment", amt:-15400, type:"out", date:"18 Dec, 4:20 PM", icon:"pink"},
   {name:"Kelvin Power", bank:"Transfer to GTBank", amt:-25000, type:"out", date:"17 Dec, 11:05 AM", icon:"teal"}
 ];
 function fmt(n){return "₦" + n.toLocaleString('en-NG',{minimumFractionDigits:2})}
@@ -469,7 +469,7 @@ function goToConfirm(type){
     html=`<div class="confirm-row"><span>Recipient</span><b>${name}</b></div><div class="confirm-row"><span>Bank</span><b>${bank}</b></div><div class="confirm-row"><span>Account</span><b>${acct}</b></div><div class="confirm-row"><span>Amount</span><b>${fmt(amt)}</b></div><div class="confirm-row"><span>Fee</span><b style="color:#16A34A">FREE</b></div><div class="confirm-row" style="border-top:1px solid #E2E8F0;margin-top:6px;padding-top:10px"><span>Total</span><b style="font-size:16px">${fmt(amt)}</b></div>`;
   }
   if(type==='add'){
-   amt=parseFloat(document.getElementById('addAmount').value);
+        amt=parseFloat(document.getElementById('addAmount').value);
     if(!amt||amt<100){showToast('Enter amount of at least ₦100');return}
     currentTxn={name:"Add Money - Card",bank:"Debit Card • • • • 4021",amt:amt,type:'in',date:'Just now',icon:'green',desc:'Wallet funding'};
     html=`<div class="confirm-row"><span>Method</span><b>${document.getElementById('addMethod').value}</b></div><div class="confirm-row"><span>Amount</span><b>${fmt(amt)}</b></div><div class="confirm-row"><span>Fee</span><b style="color:#16A34A">FREE</b></div><div class="confirm-row" style="border-top:1px solid #E2E8F0;margin-top:6px;padding-top:10px"><span>Total</span><b style="font-size:16px">${fmt(amt)}</b></div>`;
@@ -505,7 +505,7 @@ function confirmTransaction(){
   transactions.unshift(currentTxn);
   notifications.unshift({title: currentTxn.type==='in'?'Money Received':'Payment Successful', desc: currentTxn.desc + ' • ' + fmt(currentTxn.amt), time:'Just now', icon: currentTxn.icon, svg:'<path d="M12 5v14M5 12h14"/>'});
   updateBalance(); renderTxns(); renderNotifs();
- document.getElementById('receiptRef').innerText='DPT-'+Math.floor(100000+Math.random()*899999);
+  document.getElementById('receiptRef').innerText='DPT-'+Math.floor(100000+Math.random()*899999);
   document.getElementById('receiptDate').innerText=new Date().toLocaleDateString('en-NG',{day:'numeric',month:'short',year:'numeric'})+' • '+new Date().toLocaleTimeString('en-NG',{hour:'2-digit',minute:'2-digit'});
   document.getElementById('successMsg').innerText = currentTxn.type==='in' ? fmt(currentTxn.amt)+' has been added to your wallet.' : fmt(currentTxn.amt)+' sent successfully to '+currentTxn.name+'.';
   closeSheet('confirmSheet'); openSheet('successSheet');
@@ -611,8 +611,8 @@ function shareReceipt(){
     ctx.fillStyle = '#0F172A';
     ctx.font = (bold ? '700' : '600') + ' 28px Inter, Arial';
     ctx.fillText(value, 970, y);
-}
-   row('Recipient', currentTxn ? currentTxn.name : '-', 820, true);
+  }
+  row('Recipient', currentTxn ? currentTxn.name : '-', 820, true);
   row('Bank / Details', currentTxn ? currentTxn.bank : '-', 880, false);
   row('Reference', document.getElementById('receiptRef').innerText, 940, false);
   row('Date', document.getElementById('receiptDate').innerText, 1000, false);
@@ -623,11 +623,11 @@ function shareReceipt(){
   ctx.fillStyle = '#64748B';
   ctx.font = '500 24px Inter, Arial';
   ctx.textAlign = 'center';
-  ctx.fillText('Thank you for using DE PROGRESS TECH DIGITAL BANK', 540, 1300);
+  ctx.fillText('Thank you for using DE PRO TECH', 540, 1300);
   ctx.fillStyle = '#2563EB';
   ctx.font = '700 24px Inter, Arial';
-  ctx.fillText('support@deprotech.ng  •  Akwa-lbom, Nigeria', 540, 1340);
-
+  ctx.fillText('support@deprotech.ng  •  Akwa lbom, Nigeria', 540, 1340);
+  
   // Convert to image file and share like real MFB
   canvas.toBlob(async (blob) => {
     const file = new File([blob], 'DE-PRO-TECH-Receipt.png', { type: 'image/png' });
@@ -681,7 +681,7 @@ function saveProfile(){
   document.getElementById('kycName').innerText=userName;
   document.getElementById('userEmailDisplay').innerText=email;
   document.getElementById('profileEmail').innerText=email;
-  document.getElementById('avatarLetter').innerText=userName.charAt(0).toUpperCase();
+ document.getElementById('avatarLetter').innerText=userName.charAt(0).toUpperCase();
   document.getElementById('avatar2').innerText=userName.charAt(0).toUpperCase();
   closeSheet('editProfileSheet'); showToast('Profile updated successfully');
 }
@@ -692,8 +692,8 @@ function changePin(){
   if(oldP!==userPIN){showToast('Current PIN is incorrect');return}
   if(newP.length!==4||newP!==conf){showToast('New PIN must be 4 digits and match');return}
   userPIN=newP; closeSheet('changePinSheet'); showToast('Transaction PIN updated successfully');
-    }
-  function markAllRead(){document.getElementById('notifDot').style.display='none';document.getElementById('notifCount').innerText='0 New';showToast('All notifications marked as read')}
+}
+function markAllRead(){document.getElementById('notifDot').style.display='none';document.getElementById('notifCount').innerText='0 New';showToast('All notifications marked as read')}
 function toggleNotif(el){el.classList.toggle('on');showToast(el.classList.contains('on')?'Transaction alerts ON':'Transaction alerts OFF')}
 function sendSupport(){let m=document.getElementById('supportMsg').value.trim();if(!m){showToast('Type a message first');return}document.getElementById('supportMsg').value='';closeSheet('supportSheet');showToast('Message sent. Support will reply in 5 mins')}
 function setGreeting(){let h=new Date().getHours();let g=h<12?'Good Morning':h<17?'Good Afternoon':'Good Evening';document.getElementById('greetingText').innerText=g+' 👋'}
